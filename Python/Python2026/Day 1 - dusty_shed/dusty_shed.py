@@ -33,25 +33,17 @@ def task1(data):
     inventory_list = [int(i) for i in data]
     inventory_dict = {}
 
+    # Create object with occurences of each crate ID
     for i in inventory_list:
         if i not in inventory_dict.keys():
             inventory_dict[i] = 1
         else:
             inventory_dict[i] += 1
 
-    # Finn kun tall
-    numbers_only = []
-    for i in inventory_dict:
-        numbers_only.append(inventory_dict[i])
     
-    # Sort så jeg kun får de 3 høyeste
-    sorted_list = sorted(numbers_only)[-3:]
+    sorted_occurences = sorted([inventory_dict[i] for i in inventory_dict])[-3:]
 
-    # Ok, hvor er det i dict
-    numbers_to_multiplicate = []
-    for i in inventory_dict:
-        if inventory_dict[i] in sorted_list:
-            numbers_to_multiplicate.append(i) 
+    numbers_to_multiplicate = [i for i in inventory_dict if inventory_dict[i] in sorted_occurences]
 
     return numbers_to_multiplicate[0] * numbers_to_multiplicate[1] * numbers_to_multiplicate[2]
     
@@ -71,21 +63,12 @@ def task2(data):
         else:
             inventory_dict[i] += 1
 
-    # Finn kun tall
-    numbers_only = []
-    for i in inventory_dict:
-        numbers_only.append(inventory_dict[i])
-    
-    # Sort så jeg kun får de 3 høyeste
-    sorted_list = sorted(numbers_only)[:3]
+    sorted_occurences = sorted([inventory_dict[i] for i in inventory_dict])[:3]
 
-    # Ok, hvor er det i dict
-    numbers_to_multiplicate = []
-    for i in inventory_dict:
-        if inventory_dict[i] in sorted_list:
-            numbers_to_multiplicate.append(i) 
+    numbers_to_multiplicate = [i for i in inventory_dict if inventory_dict[i] in sorted_occurences]
 
     return numbers_to_multiplicate[0] * numbers_to_multiplicate[1] * numbers_to_multiplicate[2]
+
 
 
 
