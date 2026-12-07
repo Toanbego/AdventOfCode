@@ -65,7 +65,7 @@ def task2(data):
 
     sorted_occurences = sorted([inventory_dict[i] for i in inventory_dict])[:3]
 
-    numbers_to_multiplicate = [i for i in inventory_dict if inventory_dict[i] in sorted_occurences]
+    numbers_to_multiplicate = [i for i in invntory_dict if inventory_dict[i] in sorted_occurences]
 
     return numbers_to_multiplicate[0] * numbers_to_multiplicate[1] * numbers_to_multiplicate[2]
 
